@@ -1,0 +1,38 @@
+# This workflow automatically runs when you push code from VS Code
+# It will trigger on any push or pull request to the main branch
+
+name: CI - Automatic Update
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Display update notification
+        run: |
+          echo "✅ Code has been automatically updated!"
+          echo "📦 Repository: ${{ github.repository }}"
+          echo "🔀 Branch: ${{ github.ref_name }}"
+          echo "👤 Pushed by: ${{ github.actor }}"
+          echo "📝 Commit: ${{ github.sha }}"
+          echo "⏰ Time: $(date)"
+
+      - name: List repository contents
+        run: |
+          echo "📁 Repository contents:"
+          ls -la
